@@ -59,15 +59,16 @@ D|https://raw.githubusercontent.com/laoma528/awesome-zhuiju-free/main/resources/
 # v5: 查证 Guovin gd 输出分支 2026-08-27 后停更(旧名单渐腐, 湖南台线路已死光),
 #     新增 vbskycn 活池(每日更新, 428频道)作补充; Guovin 保留(美国命硬线仍多)
 # v6: 候选改为按上游轮转取样 —— 顺序不再决定谁被实测, 上面两行谁先谁后都一样
-# v20: 电视端不要直播了, 整段直播上游停用(ENABLE_LIVE=False)。
-#   保留这些行是为了以后想加回来时不用重新找源 —— 恢复只需两步:
-#   ① 把下面 6 行前面的 '# ' 去掉  ② check_sources.py 里 ENABLE_LIVE 改回 True
-#L|https://gh-proxy.com/https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u | Guovin大池
-#L|https://gh-proxy.com/https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u | vbskycn活池
-#L|https://raw.githubusercontent.com/iptv-org/iptv/master/streams/cn.m3u | iptv-org中国
-#L|https://raw.githubusercontent.com/iptv-org/iptv/master/streams/hk.m3u | iptv-org香港
-#L|https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u | suxuang合集
-#L|https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/index.m3u | fanmingming主源
+# v20 曾整段停用(ENABLE_LIVE=False); v22 (2026-12-04) 已恢复下面 6 行。
+#   v22 走轻量模式(LIVE_LIGHT=True): 不实测, 每台按上游顺序取前 LIVE_KEEP 条
+#   直接入清单, 每轮 3 分钟左右。想回到完整探测只需把 LIVE_LIGHT 改回 False
+#   (那会变成 8~12 分钟一轮)。
+L|https://gh-proxy.com/https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u | Guovin大池
+L|https://gh-proxy.com/https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u | vbskycn活池
+L|https://raw.githubusercontent.com/iptv-org/iptv/master/streams/cn.m3u | iptv-org中国
+L|https://raw.githubusercontent.com/iptv-org/iptv/master/streams/hk.m3u | iptv-org香港
+L|https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u | suxuang合集
+L|https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/index.m3u | fanmingming主源
 # ---- v18: 移动 IPTV 专池已注释掉(2026-10-28 家里移动宽带实测不可用) ----
 # 实测环境: 湖南长沙 中国移动宽带, 出口为移动公网 IP(非 IPTV 专网), 公网 80 正常
 # 实测结果: 抽 36 条(央视 18 + 卫视/专区 18) -> 100% 8 秒超时, 0 条出流
@@ -79,4 +80,7 @@ D|https://raw.githubusercontent.com/laoma528/awesome-zhuiju-free/main/resources/
 # 直接后果: v17 把它加进来后, 每轮 Actions 白拉 124 条、逐条白测, 产出 0 条
 #           (10-28 那份 live.txt 里 39.134/39.135 线路为 0 条, 即此故)。
 # 保留位置备查: 哪天家里真办了 IPTV 专线(机顶盒网口直连), 把下面一行放开即可。
+# v22 (2026-12-04): 轻量模式不做实测, 这 124 条线一旦放开会直接排进每台
+#   前 LIVE_KEEP 条、把能用的线挤掉。按上面 v18 家里实测结论, 继续停用。
+#   另: 这行是 v17 才加的, 10-28 上午 62 台那版(v15/v16)本就没有它。
 # L|https://gh-proxy.com/https://raw.githubusercontent.com/suxuang/myIPTV/main/%E7%A7%BB%E5%8A%A8IPTV.m3u | 移动IPTV专池

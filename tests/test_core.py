@@ -1685,18 +1685,18 @@ def test_load_speed_rank_legacy_uses_mtime():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
-def test_live_disabled_by_switch():
-    """v20 总开关: 电视端不要直播了。
+def test_live_enabled_by_switch():
+    """v22 (2026-12-04): 用户拍板回到最初目的 —— 自制直播源, 推翻 v20 的关闭决定。
 
-    为什么要有这条测试: ENABLE_LIVE 一旦被误改回 True, 每轮 Actions 会重新
-    去探活上百条直播线 + ffprobe 实测画质, 跑得慢不说, 还会重新生成 live.*
-    产物 —— 而用户已经明说了不要。留个断言, 改的人得先想清楚。
+    为什么留这条测试: 开关一旦被误改回 False, live.* 产物会重新变空,
+    而 store.json 看着一切正常, 电视上"没直播"很难第一时间发现。
 
-    恢复直播需要同时做两件事(只改一处不生效):
-      ① 这里改回 True
-      ② sources.txt 里那 6 行 '#L|...' 去掉行首的 '# '
+    与 v20 的关键差别: 现在同时开着 LIVE_LIGHT(轻量模式), 所以恢复直播
+    **不会**回到 v20 之前 8~12 分钟一轮 —— 不跑 ffprobe、不查归属、不判广告。
+    想彻底关掉直播, 只改 ENABLE_LIVE 一个值即可(sources.txt 的行留着无妨)。
     """
-    assert cs.ENABLE_LIVE is False, '直播总开关应关闭(用户 2026-10-29 拍板)'
+    assert cs.ENABLE_LIVE is True, '直播总开关应打开(用户 2026-12-04 拍板)'
+    assert cs.LIVE_LIGHT is True, '轻量模式必须同时开着, 否则每轮 8~12 分钟'
 
 
 def test_write_live_cand():
@@ -2035,12 +2035,20 @@ def test_write_report_lists_dropped_sources():
     """
     diag = [{'name': '饭太硬', 'url': 'http://www.饭太硬.net/tv',
              'reason': '拉取/解析失败: RuntimeError: 返回的是一张图片(20023 字节 JPEG)'}]
-    cs.write_report([], [], [], [], [], [], {}, '2026-10-30 12:00', diag=diag)
-    # write_report 内部写文件, 这里读回来核验
-    rep = open(cs.REPORT, encoding='utf-8').read()
-    assert '未进入体检表的源' in rep, '被丢弃的源没在报告里露面'
-    assert '饭太硬' in rep
-    assert '20023 字节' in rep, '原因没写进去, 下次还是得从头查'
+    # v22: 写临时文件, 别把仓库里的真实 report.md 弄脏(以前每跑一次单测
+    #      index 里就多一个 M, 上传前忘了还原会把测试内容当产物提交上去)
+    tmp = tempfile.mkdtemp()
+    old_report = cs.REPORT
+    try:
+        cs.REPORT = os.path.join(tmp, 'report.md')
+        cs.write_report([], [], [], [], [], [], {}, '2026-10-30 12:00', diag=diag)
+        rep = open(cs.REPORT, encoding='utf-8').read()
+        assert '未进入体检表的源' in rep, '被丢弃的源没在报告里露面'
+        assert '饭太硬' in rep
+        assert '20023 字节' in rep, '原因没写进去, 下次还是得从头查'
+    finally:
+        cs.REPORT = old_report
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 def test_store_min_health_admits_lightconer():
@@ -2055,6 +2063,92 @@ def test_store_min_health_admits_lightconer():
     # 0.85 这条线的现实意义: 下面这些已知打不开的仓必须仍然进不来
     for score in (0.0, 0.11, 0.71):
         assert score < cs.STORE_MIN_HEALTH
+
+
+def test_live_light_returns_three_lines_per_channel():
+    """v22: 轻量模式 = 不实测、不判广告, 每台按上游顺序取前 LIVE_KEEP 条。
+
+    守护四件事:
+      ① 每台正好 3 条(上游第 4 条不收) —— 用户要的"每个台有 3 条线"
+      ② 带 livekey= 的运营源(原 is_ad_url 会拒收)照样收 —— "带广告也收集"
+      ③ 一次 ffprobe 都不跑 —— 这是"5 分钟一轮"的命根子
+      ④ 报告写明轻量模式, 且不写"广告治理(剔除 0 个)"那节
+    """
+    tmp = tempfile.mkdtemp()
+    old_sources = old_report = old_get = old_probe = None
+    old_sources, old_report, old_get, old_probe = (
+        cs.SOURCES, cs.REPORT, cs.http_get, cs.probe_live)
+    p = os.path.join(tmp, 'sources.txt')
+    with open(p, 'w', encoding='utf-8') as f:
+        f.write('L|http://fake/up.m3u | 测试上游\n')
+    lines = ['#EXTM3U']
+    for name, urls in (
+        ('CCTV-1 综合', ['http://a/1.ts', 'http://b/2.ts?livekey=xx',
+                         'http://c/3.ts', 'http://d/4.ts']),
+        ('湖南卫视', ['http://e/5.ts', 'http://f/6.ts',
+                     'http://g/7.ts', 'http://h/8.ts']),
+    ):
+        for u in urls:
+            lines += ['#EXTINF:-1,%s' % name, u]
+    data = ('\n'.join(lines) + '\n').encode('utf-8')
+    calls = []
+
+    def _noprobe(*a, **k):
+        calls.append(1)
+        return {'ok': True, 'w': 0, 'h': 0, 'ms': 0, 'method': 'mock'}
+
+    try:
+        cs.SOURCES = p
+        cs.REPORT = os.path.join(tmp, 'report.md')
+        cs.http_get = lambda u, t, *a, **k: (200, data)
+        cs.probe_live = _noprobe
+        assert cs.is_ad_url('http://b/2.ts?livekey=xx'), '测试数据没命中广告模式'
+        channels, up_stats, ad_stats = cs.collect_live(cs.build_whitelist())
+        by = {c['name']: [u['url'] for u in c['urls']] for c in channels}
+        assert len(by) == 2, '应收到 2 个台, 实际 %s' % list(by)
+        assert by['CCTV-1 综合'] == ['http://a/1.ts',
+                                    'http://b/2.ts?livekey=xx',
+                                    'http://c/3.ts'], by['CCTV-1 综合']
+        assert by['湖南卫视'] == ['http://e/5.ts', 'http://f/6.ts',
+                                'http://g/7.ts'], by['湖南卫视']
+        assert calls == [], '轻量模式不该跑 ffprobe, 却探测了 %d 次' % len(calls)
+        assert ad_stats.get('light') is True
+        assert ad_stats.get('n_chan_cand') == 2, '熔断基线不能丢'
+        assert up_stats and up_stats[0]['ok']
+        cs.write_report([], [], [], [], [], channels, up_stats,
+                        '2026-12-04 09:00', ad_stats=ad_stats)
+        rep = open(cs.REPORT, encoding='utf-8').read()
+        assert '轻量模式' in rep, '报告没说明本轮未实测, 会让人以为坏了'
+        assert '广告治理 (v15)' not in rep, '一次没剔却写了广告治理章节'
+    finally:
+        cs.SOURCES, cs.REPORT, cs.http_get, cs.probe_live = (
+            old_sources, old_report, old_get, old_probe)
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def test_live_light_switches_and_circuit_baseline():
+    """v22: 开关默认值 + 第一轮恢复不能误触发熔断。
+
+    v20 关直播时 tvbox.json 的 lives 恒为 [], load_prev_stats 取到 prev_ch=0,
+    而 CIRCUIT_MIN_CH=10 —— 0 < 10, 频道维度不参与, 不会把"从 0 台恢复到 50 台"
+    判成腰斩。这条别退回, 否则恢复直播那一轮会直接不写产物。
+    """
+    assert cs.ENABLE_LIVE is True, '直播总开关被关回去了'
+    assert cs.LIVE_LIGHT is True, '轻量模式被关掉, 每轮会回到 8~12 分钟'
+    assert cs.LIVE_KEEP == 3, '每台 3 条线是用户明确要的'
+    assert cs.CIRCUIT_MIN_CH > 0
+    # 第一轮: 上一版 lives 为空 -> prev_ch = 0, 本轮 50 台
+    tripped, why = cs.circuit_broken(prev_api=0, prev_ch=0,
+                                     new_api=0, new_ch=50, cand_ch=50)
+    assert not tripped, why
+    # 第二轮起: 上一版已有 50 台, 本轮仍是 50 台 -> 正常
+    tripped, why = cs.circuit_broken(prev_api=0, prev_ch=50,
+                                     new_api=0, new_ch=50, cand_ch=50)
+    assert not tripped, why
+    # 但上游真挂了(候选台数腰斩)仍必须拦住, 别写一份空直播出去
+    tripped, _ = cs.circuit_broken(prev_api=0, prev_ch=50,
+                                   new_api=0, new_ch=10, cand_ch=10)
+    assert tripped, '上游挂了却不熔断'
 
 
 def _run_all():

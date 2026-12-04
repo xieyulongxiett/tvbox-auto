@@ -420,7 +420,17 @@ STORE_TOP_N = 8          # v20: 8个(v19 定的 5 个里有 3 个被多仓导航
 # 为什么是"开关"而不是"删代码": 直播那套判据(亲和度排序、广告指纹)是十几个版本
 # 迭代试出来的, 删掉就回不去了。留着开关, 哪天想加回来只需改这一个值。
 # 代价: check_sources.py 仍是 5000 行 —— 但它每天只在 GitHub 上跑, 不影响电视端。
-ENABLE_LIVE = False
+#
+# v22 (2026-12-04) 用户拍板回到最初目的: 自制直播源, 但"筛选逻辑不要加了",
+# 且每轮必须跑进 5 分钟。历史 67 轮实测: 直播全开 8~12 分钟, 关掉后 2.0~2.8
+# 分钟 —— 多出来的时间全花在 992 条 ffprobe 上(境外连不上大陆源, 每条干等满
+# TIMEOUT_PROBE 秒)。所以恢复直播的同时开轻量模式, 一次都不实测。
+ENABLE_LIVE = True
+
+# v22: 轻量直播模式。上游 m3u 给什么收什么, 每台按上游顺序取前 LIVE_KEEP 条
+#   直接出清单; 不跑 ffprobe、不判广告、不查 IP 归属、不测速、不排序。
+#   关掉它就回到 v21 那套完整探测(8~12 分钟), 想恢复实测时一键切回即可。
+LIVE_LIGHT = True
 
 # ---- v19: 影视内容判据(治"接口连得上但没内容"的空壳仓) ----
 # 病根: 站点 api 有两种写法 ——
@@ -2665,7 +2675,9 @@ def collect_live(wl):
     up_stats = []
     for up_idx, (u, alias) in enumerate(upstreams):
         try:
-            st, data = http_get(u, 25)
+            # v22: 轻量模式给上游拉取设 8 秒上限 —— 7 个上游串行, 一个卡住
+            #   按 25 秒算最坏要 175 秒, 会顶破"5 分钟一轮"的目标
+            st, data = http_get(u, 8 if LIVE_LIGHT else 25)
             txt = data.decode('utf-8-sig', 'ignore')
             items = parse_m3u(txt)
             matched = 0
@@ -2680,7 +2692,9 @@ def collect_live(wl):
                     ipv6_cnt += 1
                     continue
                 # v5: 运营源直接拒收(不实测不占配额) —— 贴片广告线
-                if is_ad_url(it['url']):
+                # v22: 轻量模式不判广告(用户: "高清台被插广告也去不了,
+                #   这样的直播地址也收集"), 这行筛子整个跳过
+                if not LIVE_LIGHT and is_ad_url(it['url']):
                     ads += 1
                     continue
                 cands.setdefault(e['name'], {'entry': e, 'urls': {}})
@@ -2701,6 +2715,33 @@ def collect_live(wl):
             up_stats.append({'url': u, 'name': alias, 'ok': False,
                              'err': str(e)[:60]})
             log('[直播上游失败] %s -> %s' % (alias or u, str(e)[:60]))
+
+    # ---- v22: 轻量模式 —— 一次都不实测, 上游给什么收什么 ----
+    # 用户 2026-12-04 拍板: 只要"每台 3 条线", 广告认了, 每轮跑进 5 分钟。
+    # 8~12 分钟全花在下面那几百行(992 条 ffprobe + IP 归属查询 + 起播两次快照),
+    # 而境外 runner 连不上大陆源, 测出来的结论跟家里宽带恰好相反 ——
+    # 与其花十分钟测一堆注定测不准的东西, 不如上游给什么就收什么。
+    # 整套探测/筛选代码原样保留(LIVE_LIGHT=False 可一键切回), 这里直接返回。
+    if LIVE_LIGHT:
+        channels = []
+        for key, c in cands.items():
+            picked = [{'url': u, 'w': 0, 'h': 0, 'ms': 0,
+                       'method': 'light', 'aff': 0}
+                      for u in list(c['urls'])[:LIVE_KEEP]]
+            if not picked:
+                continue
+            channels.append({'name': key, 'group': c['entry']['group'],
+                             'epg': c['entry'].get('epg'), 'urls': picked,
+                             'urls_ok': picked, 'slow': [], 'n_unver': 0,
+                             'n_hd': 0, 'n_backup': 0})
+        # n_chan_cand 必须给: 熔断拿它判"上游是不是挂了", 缺了会走旧分支
+        ad_stats = {'n_chan_cand': len(cands), 'hosts': [], 'dropped': [],
+                    'n_line': 0, 'light': True}
+        log('[直播轻量] %d 台 / %d 条线(上游顺序前%d条), 未实测, '
+            '不判广告不测速' % (len(channels),
+                              sum(len(c['urls']) for c in channels),
+                              LIVE_KEEP))
+        return channels, up_stats, ad_stats
 
     # ---- v14: 广告分发站剔除(用户拍板"干净优先, 宁少勿滥") ----
     # 判据: 裸 IP 且承载 >= LIVE_AD_HOST_CH 个不同频道。
@@ -3782,7 +3823,8 @@ def write_report(items, alive, suspect, deadlist, scored, channels,
                ' 带 "(+N条未实测)" 表示还有 N 条备用线只做了探活。'
                % LIVE_DEEP_PER_CH, '']
     # ---- v14: 广告治理小节(用户最关心"为什么台变少了", 必须写在频道表前面) ----
-    if ad_stats:
+    # v22: 轻量模式一次都没剔, 别写这一节(否则满屏"剔除 0 个"反而像坏了)
+    if ad_stats and not ad_stats.get('light'):
         hosts = ad_stats.get('hosts') or []
         drop_ch = ad_stats.get('dropped') or []
         pre = ad_stats.get('preroll') or {}
@@ -3834,6 +3876,11 @@ def write_report(items, alive, suspect, deadlist, scored, channels,
         lines.append('')
         lines.append('> 这些台不是"源坏了"，是原来那条线打开就要先看广告。'
                      '想补回来只能加更干净的直播上游(见 sources.txt 的 L| 行)。')
+    if (ad_stats or {}).get('light'):
+        lines.append('> **本轮为轻量模式**(v22): 不实测画质、不判广告、不测速, '
+                     '每台按上游顺序取前 %d 条线。画质列显示"未实测"是预期结果, '
+                     '带起播广告的地址也照收。' % LIVE_KEEP)
+        lines.append('')
     lines += ['', '| 频道 | 分组 | 线路数 | 高清/备线 | 最佳画质 |',
               '|---|---|---|---|---|']
     for c in channels:
