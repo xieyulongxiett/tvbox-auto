@@ -1,6 +1,10 @@
 {
   "urls": [
     {
+      "url": "https://6800.kstore.vip/fish.json",
+      "name": "无名聚合 100分"
+    },
+    {
       "url": "https://raw.liucn.cc/box/m.json",
       "name": "老刘备 93分"
     },
