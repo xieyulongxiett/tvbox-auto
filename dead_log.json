@@ -1,18 +1,18 @@
 {
  "apis": {
   "https://cdn.jsdmirror.com/gh/ouhaibo1980/tvbox@main/py/py_douban.py": {
-   "fails": 40,
-   "last_fail": "2026-12-05 10:49",
+   "fails": 41,
+   "last_fail": "2026-12-06 10:05",
    "reason": "HTTP Error 404: Not Found"
   }
  },
  "stores": {
   "http://home.jundie.top:81/top98.json": {
-   "last_fail": "2026-12-05 10:49",
+   "last_fail": "2026-12-06 10:05",
    "score": 0
   },
   "http://xhztv.top/4k.json": {
-   "last_fail": "2026-12-05 10:49",
+   "last_fail": "2026-12-06 10:05",
    "score": 0.11
   }
  }
