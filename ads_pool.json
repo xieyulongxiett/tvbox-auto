@@ -2,8 +2,12 @@
  "enabled": false,
  "min_votes": 2,
  "consensus": [
+  "iqiyi.hbuioo.com",
+  "itvba.xyz",
   "mozai.4gtv.tv",
-  "static-mozai.4gtv.tv"
+  "static-mozai.4gtv.tv",
+  "vip.ffzyad.com",
+  "wan.51img1.com"
  ],
  "single": [
   "ae01.alicdn.com",
@@ -18,8 +22,6 @@
   "hm.baidu.com",
   "img.mosflower.cn",
   "img.xunzhuo123.com",
-  "iqiyi.hbuioo.com",
-  "itvba.xyz",
   "k.jinxiuzhilv.com",
   "k.wudejia.com",
   "lf1-cdn-tos.bytegoofy.com",
@@ -46,9 +48,7 @@
   "tj.tianwenhu.com",
   "tp.vinuxhome.com",
   "um.cavuc.com",
-  "vip.ffzyad.com",
   "vivovip.mmszxc.top",
-  "wan.51img1.com",
   "wofwk.aoidf3.com",
   "www.92424.cn",
   "www.baihuillq.com",
