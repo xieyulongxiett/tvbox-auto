@@ -1,10 +1,6 @@
 {
   "urls": [
     {
-      "url": "https://ys.cxkjg.cn/api/provide/tvbox",
-      "name": "创享影视 100分"
-    },
-    {
       "url": "https://6800.kstore.vip/fish.json",
       "name": "无名聚合 100分"
     },
@@ -22,7 +18,7 @@
     },
     {
       "url": "https://szyyds.cn/tv/x.json",
-      "name": "🚀小马线路 97分·G6"
+      "name": "🚀小马线路 98分·G6"
     },
     {
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/%E5%8D%95%E4%BB%93%E8%81%9A%E5%90%88.json",
