@@ -1,6 +1,10 @@
 {
   "urls": [
     {
+      "url": "https://ys.cxkjg.cn/api/provide/tvbox",
+      "name": "创享影视 100分"
+    },
+    {
       "url": "https://6800.kstore.vip/fish.json",
       "name": "无名聚合 100分"
     },
