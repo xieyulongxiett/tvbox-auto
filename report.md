@@ -1,12 +1,12 @@
 # TVBox 源检测报告
 
-检测时间: 2026-12-09 13:21 (北京时间)
+检测时间: 2026-12-10 17:14 (北京时间)
 
 ## 一、直链接口检测 (tvbox.json)
 
 | 状态 | 名称 | 接口 | 延迟 | 说明 |
 |---|---|---|---|---|
-| 剔除 | 📢接口软件永远免费 | `https://cdn.jsdmirror.com/gh/ouhaibo1980/tvbox@main/py/py_douban.py` | - | 连续失败 44 次: HTTP Error 404: Not Found |
+| 剔除 | 📢接口软件永远免费 | `https://cdn.jsdmirror.com/gh/ouhaibo1980/tvbox@main/py/py_douban.py` | - | 连续失败 45 次: HTTP Error 404: Not Found |
 
 接口归集 1 | 存活 0 | 疑似 0 | 剔除 1
 
@@ -30,26 +30,25 @@ v12: 电视清单 = 我的直播 + 最多 8 个仓, 按 GH依赖升序 > 分数�
 | 保留 | 🚀小马线路 | 98% | 61/62 | 6% (2/34) | 65% | 正常 | 未发现 | — |  |
 | 剔除 | 🚀俊佬在线 | 0% | 0/24 | 0% (0/7) | 92% | 失效 | 未发现 | — | 健康分 0% 低于门槛 85%, 本轮剔除 |
 | 保留 | 🚀高天流云 | 100% | 298/298 | 100% (514/514) ✘转圈 | 24% | 正常 | 未发现 | — |  |
-| 保留 | 无名聚合 | 100% | 104/104 | 0% (0/3) | 100% | 正常 | 未发现 | — |  |
-| 保留 | qist大而全 | 97% | 84/86 | 92% (76/83) ✘转圈 | 49% | 正常 | 未发现 | — |  |
+| 保留 | qist大而全 | 97% | 77/79 | 84% (37/44) | 53% | 正常 | 未发现 | — |  |
 | 保留 | Lightconer单仓聚合 | 86% | 504/551 (深测1) | 70% (305/437) | 80% | 正常 | 未发现 | 首页无推荐 |  |
 | 保留 | 小盒子单仓 | 94% | 51/54 | 0% (0/19) | 93% | 正常 | 未发现 | — |  |
 | 剔除 | 小盒子4K | 11% | 6/53 | 5% (3/57) | 72% | 失效 | 未发现 | — | 健康分 11% 低于门槛 85%, 本轮剔除 |
 | 保留 | 王二小 | 100% | 97/97 | 0% (0/1) | 100% | 正常 | 未发现 | — |  |
 | 保留 | 老刘备 | 93% | 218/234 | 0% (0/321) | 71% | 正常 | 未发现 | — |  |
-| 保留 | 创享影视 | 100% | 5/5 | 0% (0/6) | 0% | 失效 | 未发现 | — |  |
 | 保留 | 伦理接口 | 95% | 23/24 | 0% (0/24) | 4% | 正常 | 未发现 | — |  |
 | 保留 | 小盒子多仓 | 入口 | 0/0 | — | 0% | — | 未发现 | — | 多仓入口(导航), 子仓已独立体检; 不收进清单 —— 多仓套多仓电视上不生效(点进去 0 站点) |
 | 保留 | 拾光多仓 | 入口 | 0/0 | — | 0% | — | 未发现 | — | 多仓入口(导航), 子仓已独立体检; 不收进清单 —— 多仓套多仓电视上不生效(点进去 0 站点) |
 
-仓总数 16 | 保留 14 | 剔除 2 | 电视清单前8(GitHub依赖升序优先, >90% 直接不收)
+仓总数 14 | 保留 12 | 剔除 2 | 电视清单前8(GitHub依赖升序优先, >90% 直接不收)
 
-### 未进入体检表的源 (1)
+### 未进入体检表的源 (2)
 
 这些源在归集阶段就被丢弃了, 所以上面的体检表里看不到它们 —— **不是被打分淘汰, 是没能进来**:
 
 | 源 | 地址 | 原因 |
 |---|---|---|
+| 无名聚合 | `https://6800.kstore.vip/fish.json` | 拉取/解析失败: HTTPError: HTTP Error 401:  |
 | 饭太硬 | `http://www.饭太硬.net/tv` | 拉取/解析失败: RuntimeError: 配置无法解析: http://www.饭太硬.net/tv |
 
 
@@ -137,7 +136,7 @@ v13: 两级探测 —— 每台全部候选先浅探(只拉索引判活, 零 ffp
 | 状态 | 上游 | 命中白名单 | 总条数 | 备注 |
 |---|---|---|---|---|
 | ✓ | Guovin大池 | 303 | 1619 | — |
-| ✓ | vbskycn活池 | 21 | 330 | — |
+| ✓ | vbskycn活池 | 23 | 335 | — |
 | ✓ | iptv-org中国 | 171 | 525 | — |
 | ✓ | iptv-org香港 | 2 | 25 | — |
 | ✓ | suxuang合集 | 279 | 1226 | — |
@@ -163,14 +162,14 @@ https://gh-proxy.com/https://raw.githubusercontent.com/xieyulongxiett/tvbox-auto
 
 判定规则: 至少 2 个不同仓同时列出的域名才算共识。单仓列出的不启用 —— 上游常有把正常图床写进 ads 的, 一启用连海报都加载不出来
 
-### 共识域名 (6 个)
+### 共识域名 (2 个)
 
 ```
-iqiyi.hbuioo.com, itvba.xyz, mozai.4gtv.tv, static-mozai.4gtv.tv, vip.ffzyad.com, wan.51img1.com
+mozai.4gtv.tv, static-mozai.4gtv.tv
 ```
 
-### 单仓列出 (59 个, 默认不启用)
+### 单仓列出 (63 个, 默认不启用)
 
 ```
-ae01.alicdn.com, c.cnzz.com, cdn.bootcss.com, cdnjs.hnfenxun.com, cms.qdwght.com, cnzz.hhttm.top, cnzz.mmstat.com, ehwe.yhdtns.com, f5w.as12df.top, hm.baidu.com, img.mosflower.cn, img.xunzhuo123.com, k.jinxiuzhilv.com, k.wudejia.com, lf1-cdn-tos.bytegoofy.com, mav.mavuz.com, mc.usihnbcq.cn, mg.g1mm3d.cn, mimg.0c1q0l.cn, mscs.svaeuzh.cn, ppl.xunzhuo123.com, pv.vipwm.cc, q11.cnzz.com, qiu.xixiqiu.com, s13.cnzz.com, s19.cnzz.com, s23.cnzz.com, s3t3d2y8.afcdn.net, s4.cnzz.com, s9.cnzz.com, s96.cnzz.com, sp.chemacid.cn, stj.v1vo.top, thy.dacedsfa.cn, tips.gamevvip.com, tj.tianwenhu.com, tp.vinuxhome.com, um.cavuc.com, vivovip.mmszxc.top, wofwk.aoidf3.com, www.92424.cn, www.baihuillq.com, www.google-analytics.com, www.googletagmanager.com, www.jixunkyy.cn, xc.hubeijieshikj.cn, xdn.cqqc3.com, xg.gars57.cn, xg.huataisangao.cn, xg.whsbpw.cn, xomk.jiangjunmh.top, z1.cnzz.com, z12.cnzz.com, z2.cnzz.com, z3.cnzz.com, z5.cnzz.com, z6.cnzz.com, z7.cnzz.com, z8.cnzz.com
+ae01.alicdn.com, c.cnzz.com, cdn.bootcss.com, cdnjs.hnfenxun.com, cms.qdwght.com, cnzz.hhttm.top, cnzz.mmstat.com, ehwe.yhdtns.com, f5w.as12df.top, hm.baidu.com, img.mosflower.cn, img.xunzhuo123.com, iqiyi.hbuioo.com, itvba.xyz, k.jinxiuzhilv.com, k.wudejia.com, lf1-cdn-tos.bytegoofy.com, mav.mavuz.com, mc.usihnbcq.cn, mg.g1mm3d.cn, mimg.0c1q0l.cn, mscs.svaeuzh.cn, ppl.xunzhuo123.com, pv.vipwm.cc, q11.cnzz.com, qiu.xixiqiu.com, s13.cnzz.com, s19.cnzz.com, s23.cnzz.com, s3t3d2y8.afcdn.net, s4.cnzz.com, s9.cnzz.com, s96.cnzz.com, sp.chemacid.cn, stj.v1vo.top, thy.dacedsfa.cn, tips.gamevvip.com, tj.tianwenhu.com, tp.vinuxhome.com, um.cavuc.com, vip.ffzyad.com, vivovip.mmszxc.top, wan.51img1.com, wofwk.aoidf3.com, www.92424.cn, www.baihuillq.com, www.google-analytics.com, www.googletagmanager.com, www.jixunkyy.cn, xc.hubeijieshikj.cn, xdn.cqqc3.com, xg.gars57.cn, xg.huataisangao.cn, xg.whsbpw.cn, xomk.jiangjunmh.top, z1.cnzz.com, z12.cnzz.com, z2.cnzz.com, z3.cnzz.com, z5.cnzz.com  …另有 3 个
 ```
