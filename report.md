@@ -1,14 +1,19 @@
 # TVBox 源检测报告
 
-检测时间: 2026-12-27 08:22 (北京时间)
+检测时间: 2026-12-28 08:36 (北京时间)
 
 ## 一、直链接口检测 (tvbox.json)
 
 | 状态 | 名称 | 接口 | 延迟 | 说明 |
 |---|---|---|---|---|
-| 剔除 | 📢接口软件永远免费 | `https://cdn.jsdmirror.com/gh/ouhaibo1980/tvbox@main/py/py_douban.py` | - | 连续失败 62 次: HTTP Error 404: Not Found |
+| 疑似 | 咕噜1080 | `http://150.158.52.248/tgyglib/咕噜1080p.py` | - | 连续失败 1 次: HTTP Error 404: Not Found |
+| 疑似 | 九合一版.py | `http://150.158.52.248/tgyglib/九合一版.py` | - | 连续失败 1 次: HTTP Error 404: Not Found |
+| 疑似 | 各种豆采集 | `http://150.158.52.248/tgyglib/各种豆采集.py` | - | 连续失败 1 次: HTTP Error 404: Not Found |
+| 疑似 | 初见影视.py | `http://150.158.52.248/tgyglib/初见影视.py` | - | 连续失败 1 次: HTTP Error 404: Not Found |
+| 疑似 | 💓‍4k-av | `http://150.158.52.248/tgyglib/21da377c5e328d67e943a2acc1947ff3.py` | - | 连续失败 1 次: HTTP Error 404: Not Found |
+| 剔除 | 📢接口软件永远免费 | `https://cdn.jsdmirror.com/gh/ouhaibo1980/tvbox@main/py/py_douban.py` | - | 连续失败 63 次: HTTP Error 404: Not Found |
 
-接口归集 1 | 存活 0 | 疑似 0 | 剔除 1
+接口归集 6 | 存活 0 | 疑似 5 | 剔除 1
 
 ## 二、仓体检 (store.json, 按健康分排序)
 
@@ -30,10 +35,10 @@ v12: 电视清单 = 我的直播 + 最多 8 个仓, 按 GH依赖升序 > 分数�
 | 保留 | 🚀小马线路 | 98% | 61/62 | 6% (2/34) | 65% | 正常 | 未发现 | — |  |
 | 剔除 | 🚀俊佬在线 | 0% | 0/24 | 0% (0/7) | 92% | 失效 | 未发现 | — | 健康分 0% 低于门槛 85%, 本轮剔除 |
 | 保留 | 🚀高天流云 | 100% | 298/298 | 100% (514/514) ✘转圈 | 24% | 正常 | 未发现 | — |  |
-| 保留 | 无名聚合 | 100% | 101/101 | 0% (0/3) | 100% | 正常 | 未发现 | — |  |
+| 保留 | 无名聚合 | 100% | 100/100 | 0% (0/3) | 100% | 正常 | 未发现 | — |  |
 | 保留 | qist大而全 | 97% | 75/77 | 81% (30/37) | 55% | 正常 | 未发现 | — |  |
-| 保留 | Lightconer单仓聚合 | 86% | 509/556 (深测1) | 70% (305/437) | 80% | 正常 | 未发现 | 首页无推荐 |  |
-| 保留 | 小盒子单仓 | 94% | 51/54 | 0% (0/19) | 93% | 正常 | 未发现 | — |  |
+| 剔除 | Lightconer单仓聚合 | 84% | 559/624 (深测6) | 69% (305/439) | 82% | 正常 | 未发现 | 首页无推荐 | 健康分 84% 低于门槛 85%, 本轮剔除 |
+| 剔除 | 小盒子单仓 | 77% | 102/123 (深测5) | 0% (0/21) | 95% | 正常 | 未发现 | 首页无推荐 | 健康分 77% 低于门槛 85%, 本轮剔除 |
 | 剔除 | 小盒子4K | 13% | 7/53 | 5% (3/57) | 72% | 失效 | 未发现 | — | 健康分 13% 低于门槛 85%, 本轮剔除 |
 | 保留 | 王二小 | 100% | 99/99 | 0% (0/1) | 100% | 正常 | 未发现 | — |  |
 | 保留 | 老刘备 | 92% | 217/234 | 0% (0/321) | 71% | 正常 | 未发现 | — |  |
@@ -41,7 +46,7 @@ v12: 电视清单 = 我的直播 + 最多 8 个仓, 按 GH依赖升序 > 分数�
 | 保留 | 小盒子多仓 | 入口 | 0/0 | — | 0% | — | 未发现 | — | 多仓入口(导航), 子仓已独立体检; 不收进清单 —— 多仓套多仓电视上不生效(点进去 0 站点) |
 | 保留 | 拾光多仓 | 入口 | 0/0 | — | 0% | — | 未发现 | — | 多仓入口(导航), 子仓已独立体检; 不收进清单 —— 多仓套多仓电视上不生效(点进去 0 站点) |
 
-仓总数 15 | 保留 13 | 剔除 2 | 电视清单前8(GitHub依赖升序优先, >90% 直接不收)
+仓总数 15 | 保留 11 | 剔除 4 | 电视清单前8(GitHub依赖升序优先, >90% 直接不收)
 
 ### 未进入体检表的源 (1)
 
@@ -136,8 +141,8 @@ v13: 两级探测 —— 每台全部候选先浅探(只拉索引判活, 零 ffp
 | 状态 | 上游 | 命中白名单 | 总条数 | 备注 |
 |---|---|---|---|---|
 | ✓ | Guovin大池 | 303 | 1619 | — |
-| ✓ | vbskycn活池 | 15 | 304 | — |
-| ✓ | iptv-org中国 | 168 | 526 | — |
+| ✓ | vbskycn活池 | 15 | 305 | — |
+| ✓ | iptv-org中国 | 168 | 527 | — |
 | ✓ | iptv-org香港 | 2 | 34 | — |
 | ✓ | suxuang合集 | 279 | 1226 | — |
 | ✓ | fanmingming主源 | 91 | 94 | — |
@@ -168,8 +173,8 @@ https://gh-proxy.com/https://raw.githubusercontent.com/xieyulongxiett/tvbox-auto
 mozai.4gtv.tv, static-mozai.4gtv.tv, pv.vipwm.cc
 ```
 
-### 单仓列出 (62 个, 默认不启用)
+### 单仓列出 (5 个, 默认不启用)
 
 ```
-ae01.alicdn.com, c.cnzz.com, cdn.bootcss.com, cdnjs.hnfenxun.com, cms.qdwght.com, cnzz.hhttm.top, cnzz.mmstat.com, ehwe.yhdtns.com, f5w.as12df.top, hm.baidu.com, img.mosflower.cn, img.xunzhuo123.com, iqiyi.hbuioo.com, itvba.xyz, k.jinxiuzhilv.com, k.wudejia.com, lf1-cdn-tos.bytegoofy.com, mav.mavuz.com, mc.usihnbcq.cn, mg.g1mm3d.cn, mimg.0c1q0l.cn, mscs.svaeuzh.cn, ppl.xunzhuo123.com, q11.cnzz.com, qiu.xixiqiu.com, s13.cnzz.com, s19.cnzz.com, s23.cnzz.com, s3t3d2y8.afcdn.net, s4.cnzz.com, s9.cnzz.com, s96.cnzz.com, sp.chemacid.cn, stj.v1vo.top, thy.dacedsfa.cn, tips.gamevvip.com, tj.tianwenhu.com, tp.vinuxhome.com, um.cavuc.com, vip.ffzyad.com, vivovip.mmszxc.top, wan.51img1.com, wofwk.aoidf3.com, www.92424.cn, www.baihuillq.com, www.google-analytics.com, www.googletagmanager.com, www.jixunkyy.cn, xc.hubeijieshikj.cn, xdn.cqqc3.com, xg.gars57.cn, xg.huataisangao.cn, xg.whsbpw.cn, xomk.jiangjunmh.top, z1.cnzz.com, z12.cnzz.com, z2.cnzz.com, z3.cnzz.com, z5.cnzz.com, z6.cnzz.com  …另有 2 个
+iqiyi.hbuioo.com, itvba.xyz, s3t3d2y8.afcdn.net, vip.ffzyad.com, wan.51img1.com
 ```
