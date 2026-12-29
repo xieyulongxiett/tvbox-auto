@@ -1,52 +1,52 @@
 {
  "apis": {
   "http://150.158.52.248/tgyglib/21da377c5e328d67e943a2acc1947ff3.py": {
-   "fails": 1,
-   "last_fail": "2026-12-28 08:36",
+   "fails": 2,
+   "last_fail": "2026-12-29 11:30",
    "reason": "HTTP Error 404: Not Found"
   },
   "http://150.158.52.248/tgyglib/九合一版.py": {
-   "fails": 1,
-   "last_fail": "2026-12-28 08:36",
+   "fails": 2,
+   "last_fail": "2026-12-29 11:30",
    "reason": "HTTP Error 404: Not Found"
   },
   "http://150.158.52.248/tgyglib/初见影视.py": {
-   "fails": 1,
-   "last_fail": "2026-12-28 08:36",
+   "fails": 2,
+   "last_fail": "2026-12-29 11:30",
    "reason": "HTTP Error 404: Not Found"
   },
   "http://150.158.52.248/tgyglib/各种豆采集.py": {
-   "fails": 1,
-   "last_fail": "2026-12-28 08:36",
+   "fails": 2,
+   "last_fail": "2026-12-29 11:30",
    "reason": "HTTP Error 404: Not Found"
   },
   "http://150.158.52.248/tgyglib/咕噜1080p.py": {
-   "fails": 1,
-   "last_fail": "2026-12-28 08:36",
+   "fails": 2,
+   "last_fail": "2026-12-29 11:30",
    "reason": "HTTP Error 404: Not Found"
   },
   "https://cdn.jsdmirror.com/gh/ouhaibo1980/tvbox@main/py/py_douban.py": {
-   "fails": 63,
-   "last_fail": "2026-12-28 08:36",
+   "fails": 64,
+   "last_fail": "2026-12-29 11:30",
    "reason": "HTTP Error 404: Not Found"
   }
  },
  "stores": {
   "http://home.jundie.top:81/top98.json": {
-   "last_fail": "2026-12-28 08:36",
+   "last_fail": "2026-12-29 11:30",
    "score": 0
   },
   "http://xhztv.top/4k.json": {
-   "last_fail": "2026-12-28 08:36",
-   "score": 0.13
+   "last_fail": "2026-12-29 11:30",
+   "score": 0.11
   },
   "http://xhztv.top/xhz": {
-   "last_fail": "2026-12-28 08:36",
+   "last_fail": "2026-12-29 11:30",
    "score": 0.78
   },
   "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/%E5%8D%95%E4%BB%93%E8%81%9A%E5%90%88.json": {
-   "last_fail": "2026-12-28 08:36",
-   "score": 0.85
+   "last_fail": "2026-12-29 11:30",
+   "score": 0.84
   }
  }
 }
